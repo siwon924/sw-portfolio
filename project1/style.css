@@ -1,6 +1,8 @@
 /* ==========================================
-   1. 기본 초기화 및 폰트 설정
+   1. 기본 초기화 및 모던 웹 세팅
    ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -12,211 +14,132 @@ html {
 }
 
 body {
-  font-family: 'Noto Sans KR', sans-serif;
-  background-color: #f8fafc;
-  color: #0f172a;
-  padding: 40px 20px;
+  /* Noto Sans보다 트렌디하고 정갈한 Pretendard로 변경 */
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background-color: #f3f4f6; /* 한 톤 차분해진 배경 */
+  color: #1e293b;
+  padding: 60px 20px; /* 위아래 여백을 주어 숨통을 틔움 */
 }
 
 /* ==========================================
-   2. FAQ 레이아웃 (모바일 퍼스트: 기본 상태)
-   ========================================== */
-.faq-section {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.faq-title {
-  text-align: center;
-  font-size: 24px;
-  font-weight: 700;
-  margin-bottom: 30px;
-  color: #0f172a;
-}
-
-.faq-container {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* 개별 FAQ 아이템 상자 */
-.faq-item {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-/* ==========================================
-   3. 질문 버튼 (.faq-trigger) 영역
-   ========================================== */
-.faq-trigger {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-}
-
-.faq-question {
-  font-size: 16px;
-  font-weight: 700;
-  color: #0f172a;
-  padding-right: 15px;
-  line-height: 1.4;
-}
-
-.faq-arrow {
-  font-size: 14px;
-  color: #64748b;
-  transition: transform 0.3s ease;
-}
-
-/* ==========================================
-   4. 답변 상자 (.faq-panel) 영역
-   ========================================== */
-.faq-panel {
-  max-height: 0;
-  overflow: hidden;
-  background-color: #f8fafc;
-  transition: max-height 0.3s ease;
-}
-
-.faq-answer {
-  padding: 20px;
-  font-size: 14px;
-  color: #475569;
-  line-height: 1.6;
-}
-
-/* ==========================================
-   5. 자바스크립트 연동을 위한 클래스 (Active 상태)
-   ========================================== */
-/* .faq-item에 'active'라는 클래스가 붙었을 때의 스타일을 미리 정의하기 */
-
-.faq-item.active .faq-arrow {
-  transform: rotate(180deg); /* active가 붙으면 화살표를 180도 뒤집음 (▼ -> ▲) */
-}
-
-.faq-item.active .faq-panel {
-  max-index: 1000px; /* 자바스크립트에서 실제 스크롤 높이를 계산해서 넣어줄 거라, CSS에서는 뼈대만 대기 */
-}
-
-/* ==========================================
-   6. 메인 비주얼 영역 (.main-hero)
+   2. 메인 비주얼 영역 (.main-hero) - 하이엔드 감성으로 변경
    ========================================== */
 .main-hero {
   position: relative;
   width: 100%;
-  max-width: 600px; /* FAQ와 통일감 있게 최대 가로폭 고정 */
-  height: 450px;    /* 모바일에서 딱 보기 좋은 높이 */
-  margin: 0 auto 40px auto; /* 아래 FAQ 섹션과의 간격 */
-  border-radius: 12px;
+  max-width: 650px; /* 폭을 약간 넓혀 안정감 부여 */
+  height: 520px;    /* 모바일~서브 화면에서 가장 압도적인 높이 */
+  margin: 0 auto 50px auto;
+  border-radius: 20px; /* 부드러운 라운딩 */
   overflow: hidden;
   
-  /* 고급스러운 느낌을 주는 임시 배경 이미지와 그라데이션 */
-  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  /* 분양 카테고리 특유의 고급스러운 프리미엄 네이비 & 딥 브라운 그라데이션 */
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #475569 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  /* 트렌디한 깊은 그림자 효과 */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
-/* 텍스트 가독성을 위한 오버레이 레이어 */
 .hero-overlay {
   position: absolute;
   top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(15, 23, 42, 0.4); /* 배경을 살짝 어둡게 눌러줌 */
+  /* 백그라운드 이미지를 은은하게 매칭할 수 있도록 고급스러운 레이어 블러 처리 */
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.7) 100%);
+  backdrop-filter: blur(1px);
   z-index: 1;
 }
 
 .hero-content {
   position: relative;
-  z-index: 2; /* 오버레이보다 위로 올림 */
-  padding: 0 24px;
+  z-index: 2;
+  padding: 0 32px;
 }
 
 .hero-badge {
   display: inline-block;
-  background-color: #38bdf8; /* 화사한 하늘색 포인트 */
-  color: #0f172a;
-  font-size: 12px;
+  background-color: #c5a880; /* 고급 호텔/오피스텔 특유의 차분한 '골드 브라운' 포인트 */
+  color: #ffffff;
+  font-size: 11px;
   font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 20px;
-  margin-bottom: 16px;
+  letter-spacing: 1.5px; /* 자간을 넓혀 고급 잡지 같은 느낌 부여 */
+  padding: 6px 14px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(197, 168, 128, 0.3);
 }
 
 .hero-headline {
   color: #ffffff;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.3;
-  margin-bottom: 12px;
+  font-size: 32px; /* 폰트 확대 */
+  font-weight: 800; /* 초고중량 폰트로 시선 압도 */
+  line-height: 1.35;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
 }
 
 .hero-subtext {
-  color: #cbd5e1;
-  font-size: 14px;
-  line-height: 1.5;
-  margin-bottom: 28px;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 36px;
+  font-weight: 300;
 }
 
-/* 예약하기 메인 버튼 */
+/* 예약하기 메인 버튼 (대행사 스타일 고전환 유도 디자인) */
 .btn-primary {
   display: inline-block;
-  background-color: #2563eb; /* 신뢰감을 주는 메인 블루 */
+  background: linear-gradient(90deg, #c5a880 0%, #b39265 100%); /* 버튼에도 골드 그라데이션 적용 */
   color: #ffffff;
   font-size: 15px;
   font-weight: 700;
-  padding: 14px 28px;
-  border-radius: 8px;
-  text-decoration: none; /* 링크 기본 밑줄 제거 */
-  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  padding: 16px 36px;
+  border-radius: 50px; /* 완전 둥근 형태로 트렌디하게 */
+  text-decoration: none;
+  box-shadow: 0 10px 20px rgba(197, 168, 128, 0.25);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .btn-primary:hover {
-  background-color: #1d4ed8;
-  transform: translateY(-2px); /* 마우스 올리면 살짝 떠오르는 효과 */
+  background: linear-gradient(90deg, #b39265 0%, #9e7f55 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(197, 168, 128, 0.4);
 }
 
+
 /* ==========================================
-   7. 예약 및 상담 신청 영역 (.reservation-section)
+   3. 예약 및 상담 신청 영역 (.reservation-section)
    ========================================== */
 .reservation-section {
   width: 100%;
-  max-width: 600px;
-  margin: 40px auto 0 auto; /* 위 FAQ 섹션과의 간격 */
+  max-width: 650px;
+  margin: 0 auto 100px auto;
 }
 
 .form-container {
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 32px 24px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-sizing: border-box;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
 }
 
 .form-title {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   color: #0f172a;
   margin-bottom: 8px;
   text-align: center;
+  letter-spacing: -0.5px;
 }
 
 .form-subtitle {
-  font-size: 13px;
+  font-size: 14px;
   color: #64748b;
-  margin-bottom: 24px;
+  margin-bottom: 32px;
   text-align: center;
 }
 
@@ -225,121 +148,235 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .input-group label {
-  font-size: 14px;
-  font-weight: 500;
-  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-align: left;
+  padding-left: 4px;
 }
 
 .input-group input {
   width: 100%;
-  padding: 12px 16px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  padding: 14px 18px;
+  background-color: #f8fafc; /* 입력창 내부 소프트 그레이 처리 */
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
   font-size: 14px;
   color: #0f172a;
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: all 0.25s ease;
 }
 
-/* 입력창 포커스 되었을 때 효과 */
 .input-group input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  background-color: #ffffff;
+  border-color: #c5a880; /* 포커스 시 브라운 골드로 엣지 부여 */
+  box-shadow: 0 0 0 4px rgba(197, 168, 128, 0.15);
 }
 
 /* 동의 체크박스 그룹 */
 .agree-group {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 20px 0 24px 0;
+  gap: 10px;
+  margin: 24px 0 28px 0;
+  padding-left: 4px;
 }
 
 .agree-group input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
+  accent-color: #c5a880; /* 체크박스 컬러 커스텀 */
   cursor: pointer;
 }
 
 .agree-group label {
-  font-size: 13px;
-  color: #475569;
+  font-size: 13.5px;
+  color: #64748b;
   cursor: pointer;
+  user-select: none;
 }
 
-/* 최종 제출 버튼 */
+/* 최종 제출 버튼 (다크 럭셔리 스타일) */
 .submit-btn {
   width: 100%;
   background-color: #0f172a;
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
-  padding: 14px;
+  padding: 16px;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.2);
+  transition: all 0.3s ease;
 }
 
 .submit-btn:hover {
   background-color: #1e293b;
+  transform: translateY(-1px);
+}
+
+
+/* ==========================================
+   4. FAQ 레이아웃 
+   ========================================== */
+.faq-section {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  margin-bottom: 100px;
+  margin-top: 100px;
+}
+
+.faq-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+.faq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* 간격을 살짝 좁히고 카드 밀도를 높임 */
+}
+
+/* 개별 FAQ 아이템 상자 */
+.faq-item {
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s ease;
+}
+
+/* 📌 마우스 오버 시 미세한 반응으로 퀄리티 상향 */
+.faq-item:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
 }
 
 /* ==========================================
-   포트폴리오 메인 바로가기 플로팅 버튼
+   5. 질문 버튼 (.faq-trigger) 영역
+   ========================================== */
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 26px; /* 여백 확장 */
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq-question {
+  font-size: 15.5px; /* 약간 조정 */
+  font-weight: 600;  /* 너무 두꺼운 700보다 본문엔 600이 세련됨 */
+  color: #1e293b;
+  padding-right: 15px;
+  line-height: 1.5;
+}
+
+.faq-arrow {
+  font-size: 14px;
+  color: #94a3b8;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+   6. 답변 상자 (.faq-panel) 영역
+   ========================================== */
+.faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  background-color: #f8fafc;
+  /* 가속도 운동 추가하여 더 쫀득하게 닫히도록 세팅 */
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 📌 활성화 시 아코디언 패널 내부 보더 라인 */
+.faq-item.active .faq-panel {
+  border-top: 1px solid #f1f5f9;
+}
+
+.faq-answer {
+  padding: 24px 26px;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.65;
+  background-color: #fafafa;
+}
+
+/* ==========================================
+   7. Active 상태 제어
+   ========================================== */
+.faq-item.active {
+  border-color: #c5a880; /* 활성화 시 테두리 골드브라운 변경 */
+}
+
+.faq-item.active .faq-arrow {
+  transform: rotate(180deg);
+  color: #c5a880;
+}
+
+
+/* ==========================================
+   8. 포트폴리오 메인 바로가기 플로팅 버튼
    ========================================== */
 .portfolio-back-btn {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background-color: #0f172a;
-    color: #ffffff !important;
-    padding: 10px 18px;
-    border-radius: 50px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-decoration: none !important;
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
-    z-index: 99999;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #0f172a;
+  color: #ffffff !important;
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
+  z-index: 99999;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* 마우스 올렸을 때 액션 */
 .portfolio-back-btn:hover {
-    background-color: #2563eb;
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
-    transform: translateY(-2px);
+  background-color: #c5a880; /* 뒤로가기도 이 프로젝트 무드에 맞춰 골드로 피드백 */
+  box-shadow: 0 6px 20px rgba(197, 168, 128, 0.4);
+  transform: translateY(-2px);
 }
 
-/* 화살표 아이콘 움직임 */
 .portfolio-back-btn .icon {
-    font-size: 1rem;
-    transition: transform 0.3s ease;
+  font-size: 1rem;
+  transition: transform 0.3s ease;
 }
 
 .portfolio-back-btn:hover .icon {
-    transform: translateX(-4px); 
+  transform: translateX(-4px); 
 }
 
-/* 화면이 아주 작은 모바일에서의 대응 (글자는 숨기고 화살표만 깔끔하게) */
 @media (max-width: 480px) {
-    .portfolio-back-btn {
-        padding: 10px 14px;
-        top: 15px;
-        left: 15px;
-    }
-    .portfolio-back-btn .text {
-        display: none; /* 모바일에서는 '포트폴리오 홈' 텍스트 숨김 */
-    }
-    .portfolio-back-btn .icon {
-        font-size: 1.1rem;
-    }
+  .portfolio-back-btn {
+    padding: 10px 14px;
+    top: 15px;
+    left: 15px;
+  }
+  .portfolio-back-btn .text {
+    display: none;
+  }
+  .portfolio-back-btn .icon {
+    font-size: 1.1rem;
+  }
 }
