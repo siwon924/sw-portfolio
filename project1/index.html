@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>분양 홍보관 - 자주 묻는 질문</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 헤더 -->
+    <header class="main-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-badge">2026년형 프리미엄 신축 분양</span>
+            <h1 class="hero-headline">광주 중심에서 누리는<br>최고의 하이엔드 라이프</h1>
+            <p class="hero-subtext">선착순 동·호수 지정 계약 진행 중! 중도금 전액 무이자 혜택까지</p>
+            <a href="#reservation" class="btn-primary">실물 모델하우스 예약하기</a>
+        </div>
+    </header>
+
+    <!-- 섹션1 (자주 묻는 질문(FAQ)) -->
+    <section class="faq-section">
+        <h2 class="faq-title">자주 묻는 질문(FAQ)</h2>
+        
+        <div class="faq-container">
+        
+        <div class="faq-item">
+            <button class="faq-trigger">
+            <span class="faq-question">Q. 주차 공간은 세대당 몇 대까지 가능한가요?</span>
+            <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-panel">
+            <p class="faq-answer">
+                본 현장은 세대당 1.5대의 여유로운 주차 공간을 확보하여 입주민들의 편의를 극대화하였습니다. 지하 2층까지 광폭 주차장으로 설계되었습니다.
+            </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-trigger">
+            <span class="faq-question">Q. 중도금 대출 조건과 이자가 궁금합니다.</span>
+            <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-panel">
+            <p class="faq-answer">
+                중도금 60% 전액 무이자 혜택이 제공됩니다. 입주 지정일 전까지 고객님께서 부담하시는 이자는 전혀 없으므로 초기 자금 부담을 낮추실 수 있습니다.
+            </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-trigger">
+            <span class="faq-question">Q. 실물 모델하우스 방문은 예약 없이 가능한가요?</span>
+            <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-panel">
+            <p class="faq-answer">
+                코로나19 방역 지침 및 원활한 상담을 위해 100% 사전 예약제로 운영됩니다. 상단의 '상담 신청' 폼을 통해 예약해 주시면 담당 직원이 신속하게 연락드리겠습니다.
+            </p>
+            </div>
+        </div>
+
+        </div>
+    </section>
+
+    <!-- 섹션2 (예약 파트) -->
+    <section id="reservation" class="reservation-section">
+        <div class="form-container">
+            <h2 class="form-title">모델하우스 방문 예약</h2>
+            <p class="form-subtitle">상담 신청을 남겨주시면 전문 상담사가 신속하게 연락드립니다.</p>
+            
+            <form class="reserve-form">
+            <div class="input-group">
+                <label for="userName">성함</label>
+                <input type="text" id="userName" placeholder="성함을 입력해 주세요" required>
+            </div>
+
+            <div class="input-group">
+                <label for="userPhone">연락처</label>
+                <input type="tel" id="userPhone" placeholder="숫자만 입력해 주세요 (예: 01012345678)" required>
+            </div>
+
+            <div class="input-group">
+                <label for="reserveDate">방문 희망일</label>
+                <input type="date" id="reserveDate" required>
+            </div>
+
+            <div class="agree-group">
+                <input type="checkbox" id="privacyAgree" required>
+                <label for="privacyAgree">[필수] 개인정보 수집 및 이용 동의</label>
+            </div>
+
+            <button type="submit" class="submit-btn">예약 신청 완료</button>
+            </form>
+        </div>
+    </section>
+  
+  <script src="main.js"></script>
+</body>
+</html>

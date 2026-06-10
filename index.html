@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>박시원 | 웹 퍼블리셔 포트폴리오</title>
+  <style>
+    /* 1. 기본 스타일 초기화 및 고급스러운 배경색 설정 */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; 
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); 
+      color: #334155;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    /* 2. 메인 컨테이너 박스 */
+    .portfolio-container {
+      background: #ffffff;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 50px 40px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+
+    /* 타이틀 및 설명 영역 */
+    .header-zone {
+      margin-bottom: 40px;
+    }
+
+    .header-zone h1 { 
+      color: #0f172a; 
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .header-zone p {
+      color: #64748b;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    /* 3. 프로젝트 링크 리스트 (세로 배열 카드 형태) */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 개별 프로젝트 카드 버튼 */
+    .project-card { 
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 30px; 
+      background: #f8fafc; 
+      color: #1e293b; 
+      text-decoration: none; 
+      border-radius: 14px; 
+      font-weight: 600; 
+      font-size: 1.05rem;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+      transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* 메인 작품(Project 1)만 은은한 포인트 컬러 부여 */
+    .project-card.main-project {
+      background: #f0f7ff;
+      border-color: #bae6fd;
+      color: #0369a1;
+    }
+
+    /* 마우스 호버 시 쫀득하게 반응하는 효과 */
+    .project-card:hover {
+      transform: translateY(-4px);
+      background: #ffffff;
+      border-color: #2563eb;
+      color: #2563eb;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.08);
+    }
+
+    .project-card.main-project:hover {
+      border-color: #0284c7;
+      color: #0284c7;
+      box-shadow: 0 10px 20px rgba(2, 132, 199, 0.08);
+    }
+
+    /* 화살표 아이콘 모양 꾸미기 */
+    .arrow {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover .arrow {
+      transform: translateX(6px);
+    }
+
+    /* 반응형 대응 */
+    @media (max-width: 600px) {
+      .portfolio-container { padding: 30px 20px; }
+      .header-zone h1 { font-size: 1.7rem; }
+      .project-card { padding: 18px 20px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="portfolio-container">
+    <header class="header-zone">
+      <h1>박시원의 웹 퍼블리셔 포트폴리오</h1>
+      <p>광고대행사 실무 최적화 반응형 랜딩페이지 및 컴포넌트 모음집입니다.</p>
+    </header>
+    
+    <section class="project-list">
+      <a href="project1/index.html" class="project-card main-project">
+        <span>[Main] 고전환 분양 홍보관 반응형 랜딩페이지 (JS/Scroll)</span>
+        <span class="arrow">➔</span>
+      </a>
+
+      <a href="project2/index.html" class="project-card">
+        <span>[Sub] 에이전시 특화 프로모션 카드 UI 컴포넌트 (CSS)</span>
+        <span class="arrow">➔</span>
+      </a>
+
+      <a href="project3/index.html" class="project-card">
+        <span>[Sub] IT 기업 소개형 메인 페이지 카피캣 (Grid/반응형)</span>
+        <span class="arrow">➔</span>
+      </a>
+    </section>
+  </main>
+
+</body>
+</html>
