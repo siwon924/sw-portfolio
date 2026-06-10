@@ -150,3 +150,59 @@ body {
     transform: scaleX(1);
     transform-origin: bottom left;
 }
+
+
+/* ==========================================
+   포트폴리오 메인 바로가기 플로팅 버튼
+   ========================================== */
+.portfolio-back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #0f172a;
+    color: #ffffff !important;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
+    z-index: 99999;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 마우스 올렸을 때 액션 */
+.portfolio-back-btn:hover {
+    background-color: #2563eb;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+    transform: translateY(-2px);
+}
+
+/* 화살표 아이콘 움직임 */
+.portfolio-back-btn .icon {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.portfolio-back-btn:hover .icon {
+    transform: translateX(-4px); 
+}
+
+/* 화면이 아주 작은 모바일에서의 대응 (글자는 숨기고 화살표만 깔끔하게) */
+@media (max-width: 480px) {
+    .portfolio-back-btn {
+        padding: 10px 14px;
+        top: 15px;
+        left: 15px;
+    }
+    .portfolio-back-btn .text {
+        display: none; /* 모바일에서는 '포트폴리오 홈' 텍스트 숨김 */
+    }
+    .portfolio-back-btn .icon {
+        font-size: 1.1rem;
+    }
+}
